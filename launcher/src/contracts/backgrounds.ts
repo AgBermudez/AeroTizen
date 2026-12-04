@@ -17,8 +17,10 @@ export const CENTRED_FOCUS: FocusPosition = { x: 0, y: 0 };
 
 export type ParticleKind = "snow" | "rain" | "fireflies";
 
-export type BackgroundScene = Background & { readonly base: string; readonly gradient?: CustomGradient } & (
-    | { readonly anim?: undefined }
+export type BackgroundScene = Background & { readonly base: string; readonly gradient?: CustomGradient } &
+  // A still photo; its name selects the bundled image and its Settings thumbnail.
+  (
+    | { readonly anim?: undefined; readonly photo?: string }
     | { readonly anim: "blobs"; readonly blobs: readonly string[]; readonly slow?: boolean; readonly stars?: boolean }
     | { readonly anim: "stars" | "waves" }
     | { readonly anim: "particles"; readonly kind: ParticleKind }

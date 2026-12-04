@@ -22,7 +22,16 @@ const WALLPAPER_CATEGORY_OPTIONS = [
   { value: "solid", labelKey: "wallpaper.solid" },
   { value: "gradient", labelKey: "wallpaper.gradients" },
   { value: "animated", labelKey: "wallpaper.animated" },
+  { value: "nature", labelKey: "wallpaper.nature" },
 ] as const;
+
+// The still wallpaper tab that lists a background.
+const stillFilter = (background?: BackgroundOption) => {
+  if (background?.category === "photo") {
+    return "nature";
+  }
+  return background?.category === "solid" ? "solid" : "gradient";
+};
 
 interface Props extends SettingsSectionProps {
   backgrounds: readonly BackgroundOption[];
@@ -37,7 +46,7 @@ const getInitialCategory = (settings: SettingsSectionProps["settings"], selected
   if (selected?.anim) {
     return "animated";
   }
-  return selected?.category === "solid" ? "solid" : "gradient";
+  return stillFilter(selected);
 };
 
 export const BackgroundSettings = ({ settings, actions, config, backgrounds: list, webGL }: Props) => {
@@ -87,9 +96,7 @@ export const BackgroundSettings = ({ settings, actions, config, backgrounds: lis
             editable={editable}
             background={editable ? { ...background, preview } : background}
             labelKey={editable ? "wallpaper.custom" : undefined}
-            hidden={
-              !isAnimated && (filter === "solid" ? background.category !== "solid" : background.category === "solid")
-            }
+            hidden={!isAnimated && filter !== stillFilter(background)}
             selected={background.id === settings.background}
             onSelect={onSelect}
           />
@@ -113,6 +120,7 @@ export const BackgroundSettings = ({ settings, actions, config, backgrounds: lis
         />
       </SettingsField>
       {show("photo") && <SettingsHint class={styles.hint}>{t("wallpaper.photoHint")}</SettingsHint>}
+      {show("nature") && <SettingsHint class={styles.hint}>{t("wallpaper.natureHint")}</SettingsHint>}
       <SettingsSection title={t("wallpaper.animated")} hidden={!show("animated")}>
         {unavailable && <SettingsHint>{t("wallpaper.unavailable")}</SettingsHint>}
         <div id="bg-anim" class={styles.swatches}>
@@ -137,7 +145,10 @@ export const BackgroundSettings = ({ settings, actions, config, backgrounds: lis
           </SettingsField>
         </div>
       </SettingsSection>
-      <SettingsSection title={t("wallpaper.still")} hidden={filter !== "solid" && filter !== "gradient"}>
+      <SettingsSection
+        title={t("wallpaper.still")}
+        hidden={filter !== "solid" && filter !== "gradient" && filter !== "nature"}
+      >
         <div id="bg-still" class={styles.swatches}>
           {swatches(false)}
         </div>

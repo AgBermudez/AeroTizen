@@ -1,7 +1,7 @@
 import type { BackgroundGraphics, BackgroundScene } from "../../contracts/backgrounds";
 import { needsWebGL } from "../../contracts/backgrounds";
 import { useStore } from "../../shared/hooks/useStore";
-import { blob } from "../scenes";
+import { blob, naturePhotoUrl } from "../scenes";
 import { StageBackground } from "../StageBackground/StageBackground";
 import { WaveBackground } from "../WaveBackground/WaveBackground";
 import { WebGLParticleCanvas } from "../WebGLParticleCanvas/WebGLParticleCanvas";
@@ -66,6 +66,12 @@ export const BackgroundSceneView = ({ scene, speed, webGL, reportWebGL, performa
     case "stage":
       return performanceMode ? null : <StageBackground speed={speed} reportWebGL={reportWebGL} />;
     default:
-      return null;
+      return scene.photo ? (
+        <div
+          class={styles.photo}
+          data-nature-photo
+          style={{ backgroundImage: `url("${naturePhotoUrl(scene.photo)}")` }}
+        />
+      ) : null;
   }
 };
