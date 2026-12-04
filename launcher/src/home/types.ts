@@ -14,6 +14,8 @@ export interface Inventory {
   readonly ready: boolean;
 }
 export type Page = "home" | "apps";
+// The screen direction of the remote key that moved focus, for themes that tilt the new card.
+export type FocusDirection = "left" | "right" | "up" | "down";
 export interface HomeMenuChoice {
   readonly action: "add" | "remove" | "move";
   readonly label: MessageKey;
@@ -24,6 +26,7 @@ export interface HomeState {
   readonly appsEndOffset: number;
   readonly continueOffset: number;
   readonly draft: readonly string[] | null;
+  readonly focusDirection: FocusDirection | null;
   readonly menu: Readonly<{ id: string }> | null;
   readonly moving: string | null;
   readonly page: Page;

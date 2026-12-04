@@ -166,3 +166,14 @@ test("defers inactive artwork and keeps an unknown app's label if its own icon f
   expect(screen.getByText(app.name)).toBeDefined();
   expect(vi.getTimerCount()).toBe(0);
 });
+
+test("only the focused card reports the remote direction that moved focus", async () => {
+  const env = createCardEnvironment(`app:${app.id}`);
+  render(<AppCard env={env} app={app} active />);
+  const card = screen.getByRole("button", { name: app.name });
+  expect(card.hasAttribute("data-focus-direction")).toBe(false);
+  await act(() => env.state.set({ ...env.state.getSnapshot(), focusDirection: "right" }));
+  expect(card.getAttribute("data-focus-direction")).toBe("right");
+  await act(() => env.state.set({ ...env.state.getSnapshot(), selected: "other" }));
+  expect(card.hasAttribute("data-focus-direction")).toBe(false);
+});

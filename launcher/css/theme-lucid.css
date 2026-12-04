@@ -1,0 +1,257 @@
+/*
+ * Lucid: clear glass surfaces over the wallpaper, a white focus and depth that follows the remote.
+ * Glass is a translucent tint with a lit top edge; only the still tab bar may blur what is behind it.
+ */
+body[data-theme="lucid"] {
+  --font-ui: "Inter", SamsungOne, Arial, sans-serif;
+  --app-label-weight: 600;
+  --home-section-heading-weight: 600;
+  --home-section-heading-tracking: 0;
+  --home-section-heading-transform: none;
+  --home-section-heading-size: 30px;
+  --header-tab-weight: 600;
+  --clock-date-weight: 500;
+  --clock-time-weight: 600;
+  --continue-title-weight: 600;
+  --settings-title-transform: none;
+  --settings-title-tracking: 0;
+
+  --bg: #05070b;
+  --fg: #fff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --card: #1a1c22;
+  --focus: #fff;
+  --focus-glow: rgba(255, 255, 255, 0.2);
+  --update-notice: #ffd34f;
+  --network-offline: #ff6b6b;
+
+  /* Header: a glass capsule with a white plate for focus and a light plate for the current page. */
+  --header-tab-surface: rgba(255, 255, 255, 0.12);
+  --header-tab-border: rgba(255, 255, 255, 0.18);
+  --header-tab-shadow: inset 0 1px rgba(255, 255, 255, 0.32), 0 12px 32px rgba(0, 0, 0, 0.22);
+  --header-tab-backdrop: blur(22px) saturate(160%);
+  --header-tab-text: rgba(255, 255, 255, 0.72);
+  --header-tab-radius: 38px;
+  --header-tab-plate-radius: 30px;
+  --header-tab-plate-surface: #fff;
+  --header-tab-plate-border: #fff;
+  --header-tab-plate-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+  --header-tab-plate-text: #101114;
+  --header-tab-plate-rest-surface: rgba(255, 255, 255, 0.2);
+  --header-tab-plate-rest-shadow: inset 0 1px rgba(255, 255, 255, 0.28);
+  --header-tab-plate-rest-text: #fff;
+  --header-tab-isolation: isolate;
+  --header-focus-surface: #fff;
+  --header-focus-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+  --header-gear-border: 2px;
+  --header-icon-text: #fff;
+  --header-icon-focus-text: #101114;
+  --header-icon-surface: rgba(255, 255, 255, 0.12);
+  --header-icon-shadow: inset 0 1px rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+
+  /* App cards lift and grow under focus, arriving tilted toward the remote key. */
+  --home-card-radius: 40px;
+  --home-card-shadow: inset 0 1px rgba(255, 255, 255, 0.24);
+  --home-card-sheen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='rgb(255,255,255)' stop-opacity='0.34'/%3E%3Cstop offset='0.012' stop-color='rgb(255,255,255)' stop-opacity='0.16'/%3E%3Cstop offset='0.3' stop-color='rgb(255,255,255)' stop-opacity='0.04'/%3E%3Cstop offset='0.5' stop-color='rgb(255,255,255)' stop-opacity='0'/%3E%3Cstop offset='0.78' stop-color='rgb(0,0,0)' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='rgb(0,0,0)' stop-opacity='0.12'/%3E%3C/linearGradient%3E%3Crect width='100' height='100' fill='url(%23a)'/%3E%3C/svg%3E");
+  --home-card-focus-transform: translate3d(0, -10px, 0) scale(1.09);
+  --home-card-focus-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --home-card-tilt-angle: 7deg;
+  --home-card-focus-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), 0 10px 20px rgba(0, 0, 0, 0.3);
+  --home-card-focus-shadow-top: var(--home-card-focus-shadow);
+  --home-card-move-shadow: 0 0 0 4px var(--bg), 0 0 0 8px #fff, 0 30px 60px rgba(0, 0, 0, 0.55);
+  --home-card-selection-offset: 16px;
+  --home-row-clearance: 96px;
+  --app-placeholder-surface: rgba(255, 255, 255, 0.12);
+  --app-label-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+
+  /* The wallpaper is 5% larger than the screen and drifts against the focused control. */
+  --background-parallax-range: 26px;
+  --background-parallax-scale: 1.05;
+
+  --home-section-heading-text: rgba(255, 255, 255, 0.9);
+  --home-section-heading-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --home-section-heading-margin: 0 0 22px 6px;
+
+  --continue-card-radius: 30px;
+  --continue-badge-radius: 12px;
+  --continue-card-focus-transform: translate3d(0, -8px, 0) scale(1.06);
+  --continue-surface: rgba(255, 255, 255, 0.1);
+  --continue-shadow: inset 0 1px rgba(255, 255, 255, 0.26), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --continue-focus-shadow: 0 28px 56px rgba(0, 0, 0, 0.55), 0 10px 20px rgba(0, 0, 0, 0.3);
+  --continue-artwork-surface: #0d0f14;
+  --continue-label-surface: rgba(16, 18, 24, 0.42);
+  --continue-focus-label-surface: #fff;
+  --continue-title-text: #fff;
+  --continue-focus-title-text: #101114;
+  --continue-episode-text: rgba(255, 255, 255, 0.6);
+  --continue-focus-episode-text: rgba(16, 17, 20, 0.62);
+  --continue-progress-track: rgba(255, 255, 255, 0.22);
+  --continue-badge-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+
+  --input-dock-surface: rgba(255, 255, 255, 0.08);
+  --input-dock-border: rgba(255, 255, 255, 0.16);
+  --input-dock-radius: 48px;
+  --input-dock-shadow: inset 0 1px rgba(255, 255, 255, 0.26), 0 12px 32px rgba(0, 0, 0, 0.18);
+  --input-dock-shine: none;
+  --input-card-radius: 36px;
+  --input-card-border: transparent;
+  --input-card-surface: rgba(255, 255, 255, 0.07);
+  --input-card-shadow: inset 0 1px rgba(255, 255, 255, 0.14);
+  --input-empty-border: transparent;
+  --input-empty-surface: rgba(255, 255, 255, 0.04);
+  --input-empty-opacity: 1;
+  --input-text: #fff;
+  --input-subtitle-text: rgba(255, 255, 255, 0.6);
+  --input-icon-text: #fff;
+  --input-icon-badge: transparent;
+  --input-label-shadow: none;
+  --input-connected-text: var(--input-text);
+  --input-connected-icon-text: var(--input-icon-text);
+  --input-connected-subtitle-text: var(--input-subtitle-text);
+  --input-connected-border: rgba(255, 255, 255, 0.28);
+  --input-connected-surface: rgba(255, 255, 255, 0.12);
+  --input-connected-shadow: none;
+  --input-connected-status-text: #8ef0b4;
+  --input-connected-status-border: rgba(142, 240, 180, 0.35);
+  --input-connected-status-surface: rgba(10, 40, 24, 0.45);
+  --input-recognized-surface: rgba(255, 214, 150, 0.08);
+  --input-focus-border: #fff;
+  --input-focus-surface: #fff;
+  --input-focus-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  --input-focus-text: #101114;
+  --input-focus-icon-text: #101114;
+  --input-focus-subtitle-text: rgba(16, 17, 20, 0.62);
+  --input-empty-focus-subtitle-text: rgba(16, 17, 20, 0.62);
+  --input-focus-status-border: rgba(16, 17, 20, 0.2);
+  --input-focus-status-surface: rgba(16, 17, 20, 0.06);
+  --input-empty-text: rgba(255, 255, 255, 0.8);
+  --input-empty-subtitle-text: rgba(255, 255, 255, 0.5);
+  --input-status-text: rgba(255, 255, 255, 0.72);
+  --input-status-border: rgba(255, 255, 255, 0.18);
+  --input-status-surface: rgba(0, 0, 0, 0.2);
+  --input-placeholder: rgba(255, 255, 255, 0.5);
+  --input-underline: rgba(255, 255, 255, 0.3);
+
+  --back-to-top-surface: rgba(255, 255, 255, 0.14);
+  --back-to-top-border: rgba(255, 255, 255, 0.3);
+  --back-to-top-focus-shadow: 0 0 0 2px var(--bg), 0 0 0 5px #fff;
+
+  --clock-text: #fff;
+  --clock-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+  --clock-minimal-text: #fff;
+  --clock-minimal-shadow: 0 2px 11px rgba(0, 0, 0, 0.33);
+  --clock-minimal-date-text: rgba(255, 255, 255, 0.72);
+  --clock-bold-text: #fff;
+  --clock-bold-stroke: rgba(255, 255, 255, 0.85);
+  --clock-bold-shadow: 0 5px 18px rgba(0, 0, 0, 0.4);
+  --weather-expanded-text: #fff;
+  --weather-location-text: rgba(255, 255, 255, 0.72);
+  --weather-minimal-text: #fff;
+  --weather-icon-sun: #ffd34d;
+  --weather-icon-cloud: #e8ecf2;
+  --weather-icon-rain: #7cc0ff;
+  --weather-icon-snow: #fff;
+
+  /* Settings and menus: a dark glass sheet with white selected plates. */
+  --settings-surface: #16181e;
+  --settings-main-surface: rgba(255, 255, 255, 0.03);
+  --settings-border: rgba(255, 255, 255, 0.16);
+  --settings-radius: 36px;
+  --settings-shadow: inset 0 1px rgba(255, 255, 255, 0.22), 0 30px 70px rgba(0, 0, 0, 0.5);
+  --settings-overlay: rgba(0, 0, 0, 0.35);
+  --settings-text: #fff;
+  --settings-muted: rgba(255, 255, 255, 0.72);
+  --settings-kicker: rgba(255, 255, 255, 0.6);
+  --settings-subtitle: rgba(255, 255, 255, 0.6);
+  --settings-category-text: rgba(255, 255, 255, 0.86);
+  --settings-divider: rgba(255, 255, 255, 0.1);
+  --settings-heading-divider: rgba(255, 255, 255, 0.12);
+  --settings-close-surface: rgba(255, 255, 255, 0.1);
+  --settings-focused-surface: rgba(255, 255, 255, 0.16);
+  --settings-sidebar-focus-surface: rgba(255, 255, 255, 0.16);
+  --settings-sidebar-focus-shadow: inset 0 1px rgba(255, 255, 255, 0.2);
+  --settings-content-focus-surface: rgba(255, 255, 255, 0.08);
+  --settings-content-focus-shadow: inset 0 1px rgba(255, 255, 255, 0.2);
+  --settings-focus-border: #fff;
+  --settings-selected-focus-outline: 2px solid var(--choice-selected-text, var(--control-focused-text));
+  --settings-sidebar-line-height: 1.2;
+  --settings-card-surface: rgba(255, 255, 255, 0.08);
+  --settings-card-shadow: inset 0 1px rgba(255, 255, 255, 0.16);
+  --surface-control: rgba(255, 255, 255, 0.08);
+  --border-control: rgba(255, 255, 255, 0.14);
+  --choice-selected-surface: #fff;
+  --choice-selected-border: #fff;
+  --choice-selected-text: #101114;
+  --choice-focused-surface: rgba(255, 255, 255, 0.16);
+  --selection-surface: #fff;
+  --selection-text: #101114;
+  --control-text: #fff;
+  --control-focused-text: #fff;
+  --control-radius: 20px;
+  --settings-slider-track: rgba(255, 255, 255, 0.18);
+  --settings-slider-thumb: #fff;
+  --settings-slider-thumb-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  --settings-toggle-off-surface: rgba(255, 255, 255, 0.16);
+  --settings-toggle-off-border: rgba(255, 255, 255, 0.4);
+  --settings-toggle-off-thumb: #fff;
+  --settings-toggle-on-surface: #34c76f;
+  --settings-toggle-on-border: #34c76f;
+  --settings-toggle-on-thumb: #fff;
+  --settings-toggle-radius: 22px;
+  --settings-toggle-thumb-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  --wallpaper-label-text: #fff;
+  --wallpaper-label-surface: rgba(0, 0, 0, 0.6);
+  --wallpaper-label-shadow: 0 1px 4px #000;
+
+  --menu-surface: var(--settings-surface);
+  --menu-border: var(--settings-border);
+  --menu-shadow: var(--settings-shadow);
+  --menu-focus-surface: #fff;
+  --menu-text: #fff;
+  --menu-option-text: rgba(255, 255, 255, 0.86);
+  --menu-backdrop: rgba(0, 0, 0, 0.45);
+  --reorder-surface: rgba(255, 255, 255, 0.95);
+  --reorder-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  --reorder-icon: #111;
+  --toast-surface: #181a20;
+  --toast-radius: 30px;
+  --toast-shadow: inset 0 1px rgba(255, 255, 255, 0.22), 0 18px 40px rgba(0, 0, 0, 0.45);
+  --fireplace-notice-surface: rgba(0, 0, 0, 0.55);
+}
+
+/* Performance mode keeps the glass look without a live blur or a moving wallpaper. */
+:root[data-performance-mode="true"] body[data-theme="lucid"] {
+  --header-tab-backdrop: none;
+  --header-tab-surface: rgba(40, 42, 50, 0.72);
+  --background-parallax-range: 0px;
+  --background-parallax-scale: 1;
+}
+
+/* Light wallpapers keep floating text dark and give glass a darker tint. */
+:root[data-light-background="true"] body[data-theme="lucid"] {
+  --header-tab-surface: rgba(20, 22, 28, 0.5);
+  --input-dock-surface: rgba(20, 22, 28, 0.55);
+  --continue-surface: rgba(20, 22, 28, 0.6);
+  --app-placeholder-surface: rgba(20, 22, 28, 0.5);
+  --clock-text: #15151b;
+  --clock-shadow: none;
+  --clock-minimal-text: #15151b;
+  --clock-minimal-shadow: none;
+  --clock-minimal-date-text: #303038;
+  --clock-bold-text: #15151b;
+  --clock-bold-stroke: #15151b;
+  --clock-bold-shadow: none;
+  --weather-expanded-text: #15151b;
+  --weather-location-text: #303038;
+  --weather-minimal-text: #15151b;
+  --weather-icon-contrast: currentColor;
+  --home-section-heading-text: #15151b;
+  --home-section-heading-shadow: none;
+  --network-offline: #5c0011;
+}
+
+:root[data-light-background="true"] body[data-theme="lucid"] [data-header-shortcuts],
+:root[data-light-background="true"] body[data-theme="lucid"] [data-header-status] {
+  --fg: #15151b;
+  --muted: #303038;
+}

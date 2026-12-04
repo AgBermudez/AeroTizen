@@ -33,6 +33,7 @@ unset:
 
 - type: `--font-ui`, `--app-label-weight`, `--header-tab-weight`,
   `--home-section-heading-weight`, `--home-section-heading-tracking`,
+  `--home-section-heading-size`, `--home-section-heading-transform`,
   `--continue-title-weight`, `--clock-date-weight`, `--clock-time-weight`,
   `--settings-title-transform`, `--settings-title-tracking`,
   `--settings-sidebar-line-height`, `--settings-return-label-wrap`;
@@ -40,23 +41,40 @@ unset:
   `--continue-badge-radius`, `--input-card-radius`, `--input-dock-radius`,
   `--header-tab-radius`, `--header-tab-plate-radius`, `--toast-radius`;
 - app tiles: `--home-card-shadow`, `--home-card-focus-transform`,
-  `--home-card-focus-shadow-top`, `--home-card-sheen`,
-  `--home-card-selection-offset`;
-- Continue Watching: `--continue-title-text`, `--continue-focus-label-surface`,
+  `--home-card-focus-easing`, `--home-card-focus-shadow-top`, `--home-card-sheen`,
+  `--home-card-selection-offset`, `--home-card-tilt-angle`;
+- Continue Watching: `--continue-card-focus-transform`, `--continue-title-text`, `--continue-focus-label-surface`,
   `--continue-focus-title-text`, `--continue-focus-episode-text`,
   `--continue-artwork-mark`, `--continue-artwork-mark-shadow`;
 - inputs: `--input-connected-text`, `--input-connected-icon-text`,
   `--input-connected-subtitle-text`, `--input-focus-icon-text`,
   `--input-empty-opacity`, `--input-empty-surface`, `--input-empty-border`;
-- header: `--header-icon-text`, `--header-icon-surface`, `--header-icon-shadow`,
+- header: `--header-icon-text`, `--header-icon-focus-text`, `--header-icon-surface`,
+  `--header-icon-shadow`, `--header-tab-backdrop`,
   `--header-tab-plate-surface`, `--header-tab-plate-shadow`,
   `--header-tab-plate-border`, `--header-tab-plate-text`,
+  `--header-tab-plate-rest-surface`, `--header-tab-plate-rest-shadow`,
+  `--header-tab-plate-rest-text`,
   `--header-tab-focus-shadow`, `--header-tab-underline`,
   `--header-tab-underline-shadow`, `--header-status-shadow`,
   `--header-status-divider`;
 - Settings: `--choice-selected-text`, `--settings-category-icon`,
   `--settings-scroll-ring-room`, `--settings-card-unselected-opacity`;
-- spacing and toast: `--home-row-clearance`, `--toast-text`, `--toast-shadow`.
+- spacing and toast: `--home-row-clearance`, `--toast-text`, `--toast-shadow`;
+- wallpaper depth: `--background-parallax-range`, `--background-parallax-scale`.
+
+`--header-tab-backdrop` is a `backdrop-filter` value. `HomeHeader` applies it only where the
+browser supports the property, and only to the tab bar, which never moves. Do not blur cards,
+rows or any surface that animates: a TV that rasters with its CPU repaints the blur on every
+frame. A theme that sets it also clears it under `data-performance-mode="true"`.
+
+Lucid is the glass theme. Its surfaces are translucent tints with a lit top edge rather than
+live blur, because the wallpapers are already soft. Home reports where focus settles, as a
+position from -1 to 1 on each axis, and `BackgroundLayer` moves the wallpaper against it by
+`--background-parallax-range`, scaled by `--background-parallax-scale` so its edges stay off
+screen. Other themes leave both unset and their wallpaper does not move. Home controls
+expose `data-focus-direction`, the remote key that moved focus; Lucid uses it to tilt the
+focused app tile toward that key with keyframes that `AppCard` owns.
 
 The three `--input-connected-*` text variables are declared in each theme file,
 where they follow the neutral input text. Four of the variables paint a layer
@@ -236,7 +254,9 @@ effect. A shared CSS Module can then own the keyframes and reusable animation cl
 Settings, the Home header, app cards, viewport, scrollers, page reveals, app
 actions, Continue Watching, inputs and the Fireplace volume notice use this policy.
 Reorder arrows also stop moving
-under reduced motion.
+under reduced motion. `--motion-duration-tilt` drives the focus tilt of Lucid app tiles and
+`--motion-duration-parallax` the wallpaper's movement behind focus; both are zero under
+reduced motion and in Performance mode.
 This removes their repeated media queries and reduced-motion `!important` rules.
 New and migrated components should use the same tokens. Keep a local media query only when an effect
 needs different behavior, such as replacing movement with a static alternative.

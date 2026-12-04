@@ -2,7 +2,7 @@ import type { ComponentChildren } from "preact";
 import { useCallback, useRef } from "preact/hooks";
 
 import { useStoreSelector } from "../../../shared/hooks/useStore";
-import type { HomeEnvironment } from "../../types";
+import type { HomeEnvironment, HomeState } from "../../types";
 
 import styles from "./HomeControl.module.css";
 
@@ -41,7 +41,9 @@ export const HomeControl = ({
   preserveSelection?: boolean;
   descriptionId?: string;
 }) => {
-  const focused = useStoreSelector(env.state, (state) => registered && state.active && state.selected === controlKey);
+  const isFocused = (state: HomeState) => registered && state.active && state.selected === controlKey;
+  const focused = useStoreSelector(env.state, isFocused);
+  const focusDirection = useStoreSelector(env.state, (state) => (isFocused(state) ? state.focusDirection : null));
   const own = useRef<HTMLDivElement | null>(null);
   const register = useCallback(
     (node: HTMLDivElement | null) => {
@@ -69,6 +71,7 @@ export const HomeControl = ({
       data-id={dataId}
       data-key={dataKey}
       data-focused={focused ? "true" : undefined}
+      data-focus-direction={focusDirection || undefined}
       data-moving={moving ? "true" : undefined}
       aria-pressed={pressed}
       style={style}

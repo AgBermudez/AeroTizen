@@ -35,6 +35,11 @@
     border-color: var(--header-tab-plate-border, var(--focus));
   }
 
+  &:not([data-focused="true"]) {
+    background: var(--header-tab-plate-rest-surface, var(--header-tab-plate-surface, var(--header-focus-surface)));
+    box-shadow: var(--header-tab-plate-rest-shadow, var(--header-tab-plate-shadow, var(--header-focus-shadow)));
+  }
+
   &::after {
     content: "";
     position: absolute;

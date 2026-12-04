@@ -7,6 +7,14 @@ export type BackgroundPreview =
   | { readonly kind: "solid"; readonly colour: string }
   | { readonly kind: "gradient"; readonly gradient: CustomGradient };
 
+// The focused control's centre on the launcher canvas, from -1 (left/top) to 1 (right/bottom).
+export interface FocusPosition {
+  readonly x: number;
+  readonly y: number;
+}
+
+export const CENTRED_FOCUS: FocusPosition = { x: 0, y: 0 };
+
 export type ParticleKind = "snow" | "rain" | "fireflies";
 
 export type BackgroundScene = Background & { readonly base: string; readonly gradient?: CustomGradient } & (

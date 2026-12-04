@@ -1,6 +1,7 @@
 import { ArrowUp } from "lucide-preact";
 import { useLayoutEffect } from "preact/hooks";
 
+import type { FocusPosition } from "../../../contracts/backgrounds";
 import { getHomeLayout, usesHomeAppRail } from "../../../shared/homeLayout";
 import { useStore, useStoreSelector } from "../../../shared/hooks/useStore";
 import { useTranslation } from "../../../shared/i18n/useTranslation";
@@ -15,14 +16,17 @@ import { HomeHeader } from "../HomeHeader/HomeHeader";
 import { InputDock } from "../InputDock/InputDock";
 
 import styles from "./Home.module.css";
+import { useFocusPosition } from "./useFocusPosition";
 
 interface Props {
   env: HomeEnvironment;
   onBackdropVisibilityChange(visible: boolean): void;
+  onFocusPositionChange(position: FocusPosition): void;
 }
 
-export const Home = ({ env, onBackdropVisibilityChange }: Props) => {
+export const Home = ({ env, onBackdropVisibilityChange, onFocusPositionChange }: Props) => {
   const { t } = useTranslation();
+  useFocusPosition(env, onFocusPositionChange);
   const settings = useStore(env.settings);
   const page = useStoreSelector(env.state, (state) => state.page);
   const active = useStoreSelector(env.state, (state) => state.active);

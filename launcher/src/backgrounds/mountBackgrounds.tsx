@@ -1,6 +1,7 @@
 import { render } from "preact";
 
-import type { BackgroundGraphics, BackgroundPreview } from "../contracts/backgrounds";
+import type { BackgroundGraphics, BackgroundPreview, FocusPosition } from "../contracts/backgrounds";
+import { CENTRED_FOCUS } from "../contracts/backgrounds";
 import type { WeatherPhotoSource } from "../contracts/status";
 import type { LauncherRuntime } from "../platform/tizen/launcherRuntime";
 import { createStore } from "../shared/state/createStore";
@@ -24,6 +25,7 @@ export const mountBackgrounds = (
   let previewBackground: BackgroundPreview | null = null;
   const status = createStore<boolean | undefined>(undefined);
   const cinemaBackdrop = createStore(false);
+  const focusPosition = createStore<FocusPosition>(CENTRED_FOCUS);
   const webGL: BackgroundGraphics = {
     getSnapshot: status.getSnapshot,
     subscribe: status.subscribe,
@@ -40,7 +42,12 @@ export const mountBackgrounds = (
       const scene = state?.current;
       render(
         state && (
-          <BackgroundLayer cinemaBackdrop={cinemaBackdrop} state={state} document={layer.ownerDocument}>
+          <BackgroundLayer
+            cinemaBackdrop={cinemaBackdrop}
+            focusPosition={focusPosition}
+            state={state}
+            document={layer.ownerDocument}
+          >
             {scene && (
               <BackgroundSceneView
                 key={scene.anim === "stage" ? scene.id : generation++}
@@ -96,6 +103,7 @@ export const mountBackgrounds = (
     ...backgrounds,
     apply,
     setCinemaBackdropVisible: cinemaBackdrop.set,
+    setFocusPosition: focusPosition.set,
     previewBackground(preview: BackgroundPreview | null) {
       previewBackground = preview;
       apply();

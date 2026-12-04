@@ -1,6 +1,7 @@
 import { createRef, render } from "preact";
 import { flushSync } from "preact/compat";
 
+import type { FocusPosition } from "../contracts/backgrounds";
 import type { SettingsStore } from "../contracts/preferences";
 import type { StatusStores } from "../contracts/status";
 import type { LauncherUpdateNotice } from "../contracts/updates";
@@ -22,6 +23,7 @@ export const mountHome = (
   translations: Translations,
   updates: LauncherUpdateNotice,
   onBackdropVisibilityChange: (visible: boolean) => void,
+  onFocusPositionChange: (position: FocusPosition) => void,
 ) => {
   const document = mount.ownerDocument;
   const artworkEnvironment = { tv: !!runtime.tizen };
@@ -72,7 +74,11 @@ export const mountHome = (
     render(
       <TranslationContext.Provider value={translations}>
         <InputScopeContext.Provider value={environment.bridge.inputScope}>
-          <Home env={environment} onBackdropVisibilityChange={onBackdropVisibilityChange} />
+          <Home
+            env={environment}
+            onBackdropVisibilityChange={onBackdropVisibilityChange}
+            onFocusPositionChange={onFocusPositionChange}
+          />
         </InputScopeContext.Provider>
       </TranslationContext.Provider>,
       mount,
