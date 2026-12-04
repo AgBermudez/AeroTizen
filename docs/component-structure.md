@@ -9,12 +9,13 @@ screens need the same behavior, rather than because they have a similar shape.
 | `backgrounds/BackgroundSceneView`                                    | Render decorative gradients, waves and particle canvas                          | Background bridge provides scenes and speed. The app mounts and disposes it. |
 | `backgrounds/BackgroundLayer`                                        | Render the fixed wallpaper container and its visibility                         | Background snapshots; document background and shared text contrast hooks     |
 | `home/components/Home`                                               | Compose the screen and refresh focus when its inventory or layout changes       | Shared settings/inventory and Home controller                                |
+| `ShelfFeature`                                                       | Full-screen shelf for the focused app, programme or input in the Shelf layout   | Home selection, inventory and the shared programme backdrop lookup           |
 | `HomeHeader`                                                         | Shortcuts, page tabs and status placement                                       | Home navigation and shared status stores                                     |
 | `HeaderFocusIndicator`                                               | Measure a registered shortcut/tab and render its focus position                 | Explicit `shortcuts` or `tabs` group                                         |
 | `AppGrid`                                                            | Render one keyed page of apps, preserving artwork while another page is active  | Ordered IDs, app records, layout settings and visibility                     |
 | `AppCard`, `FireplaceCard`                                           | Launchable Home app and fireplace presentation                                  | Existing app commands through `HomeControl`                                  |
 | `ContinueWatchingRow`, `ContinueWatchingCard`                        | Feed section and item presentation                                              | Immutable feed items; live launch records stay in the service                |
-| `ContinueWatchingSourceBadge`                                      | Shared source badge for the card corner and the Cinema details                  | Feed source identity and shared app artwork                                  |
+| `ContinueWatchingSourceBadge`                                        | Shared source badge for the card corner and the Cinema details                  | Feed source identity and shared app artwork                                  |
 | `HorizontalScroller`                                                 | Shared clipping, track movement and offset limits for horizontal app/feed rows  | Each row owns its offset; the Home controller reveals the selected card      |
 | `InputDock`, `InputCard`                                             | Input collection and one input's label, artwork and connection state            | Existing input service capabilities and commands                             |
 | `shared/components/AppFallback`                                      | Shared app-name placeholder for Home and Settings                               | App presentation, image lifetime and visibility                              |
@@ -84,7 +85,9 @@ Private geometry buffers and DOM ref registries remain local to navigation.
 arrangement, vertical scroll mode and whether the layout looks up backdrops for
 Continue Watching. Home rendering and remote navigation
 read the same ordered groups, including sections below the first screen.
-`home/layouts` supplies the rendering and CSS for each layout. Shared cards
+`home/layouts` supplies the rendering and CSS for each layout. The Shelf layout
+renders `ShelfFeature` behind Home, aligns every row below the first one to the same
+height so the shelf gives way, and moves the wallpaper against the focus. Shared cards
 receive presentation options and keep their focus and launch behaviour.
 
 ## Preference ownership
@@ -501,7 +504,7 @@ keys and values also remain compatible.
 | `home/components/HomeSectionHeading/HomeSectionHeading.module.css`                               | Shared Home section headings                                                  |
 | `home/components/ContinueWatchingRow/ContinueWatchingRow.module.css`                             | Continue Watching track spacing                                               |
 | `home/components/ContinueWatchingCard/ContinueWatchingCard.module.css`                           | Card focus, artwork, titles and progress                                      |
-| `home/components/ContinueWatchingSourceBadge/ContinueWatchingSourceBadge.module.css`             | Shared source badge appearance and placement                                 |
+| `home/components/ContinueWatchingSourceBadge/ContinueWatchingSourceBadge.module.css`             | Shared source badge appearance and placement                                  |
 | `home/components/HorizontalScroller/HorizontalScroller.module.css`                               | Shared horizontal viewport, track layout and motion                           |
 | `home/components/InputDock/InputDock.module.css`                                                 | Input collection spacing and compact dock layout                              |
 | `home/components/InputCard/InputCard.module.css`                                                 | Input frame, icon, labels, status badge and focus/state paint                 |

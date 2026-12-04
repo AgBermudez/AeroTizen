@@ -16,6 +16,8 @@ interface ProgrammeFeatureProps {
 }
 
 export interface HomeLayoutView {
+  // Rendered behind Home whenever it is shown, whatever the inventory holds.
+  readonly Backdrop?: ComponentType<Omit<ProgrammeFeatureProps, "items">>;
   readonly ProgrammeFeature?: ComponentType<ProgrammeFeatureProps>;
   readonly rootClass?: string;
   readonly Sections: ComponentType<HomeLayoutSectionsProps>;

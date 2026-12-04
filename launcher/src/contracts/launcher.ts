@@ -37,7 +37,7 @@ type BackgroundId = Extract<MessageKey, `scene.${string}`> extends `scene.${infe
 
 export interface Background {
   readonly anim?: string;
-  readonly category?: "solid" | "gradient";
+  readonly category?: "solid" | "gradient" | "photo";
   readonly id: BackgroundId;
   readonly lightBackground?: boolean;
 }

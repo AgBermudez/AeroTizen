@@ -114,3 +114,13 @@ test("Stage is an animated WebGL background with a pure CSS fallback and a still
   assert.notEqual(swatch, stage.base, "the swatch shows a still frame, not only the fallback");
   assertPureCss(swatch, "Stage swatch");
 });
+
+test("nature photos are still wallpapers drawn from bundled images with small swatches", () => {
+  const photos = SCENES.filter((scene) => scene.category === "photo");
+  assert.ok(photos.length > 0, "nature photos are listed");
+  for (const scene of photos) {
+    assert.equal(scene.anim, undefined, `${scene.id} is static`);
+    assert.match(scene.base, /^#[0-9a-f]{6}$/, `${scene.id} has a plain colour while the photo loads`);
+    assert.match(preview(scene), new RegExp(`assets/nature/thumbs/${scene.photo}\\.jpg`), `${scene.id} swatch`);
+  }
+});

@@ -14,6 +14,8 @@ const CLOCK_FIRST_HEADER_KEYS = ["home-tab", "apps-tab", "gear", "samsung-home-s
 const TOP_SCROLL_CLEARANCE = 128;
 const BOTTOM_SCROLL_CLEARANCE = 96;
 const APPS_END_CLEARANCE = 16;
+// Layouts that align rows below the first one bring the focused row to this height on screen.
+const ALIGNED_ROW_SCREEN_TOP = 200;
 const HOME_MENU_CHOICES = [
   { action: "move", label: "home.move" },
   { action: "remove", label: "home.removeFromHome" },
@@ -301,6 +303,14 @@ export const createHomeController = (
     const appsEndOffset = Math.max(0, Math.round(lastRowTop - APPS_END_CLEARANCE));
     if (selected === "back-to-top" || (pending.scroll === pending.appsEndOffset && lastAppRow?.includes(selected))) {
       update({ appsEndOffset, scroll: appsEndOffset });
+      return;
+    }
+    if (pending.page === "home" && getHomeLayout(settings.getSnapshot().homeLayout).alignRowsBelowFirst) {
+      // Measure the resting box: the focused card's scale and lift must not move its row.
+      const parent = node.offsetParent;
+      const top = (parent ? parent.getBoundingClientRect().top : mainTop) + node.offsetTop;
+      const scroll = Math.max(0, Math.round(top + pending.scroll - ALIGNED_ROW_SCREEN_TOP));
+      update({ appsEndOffset: 0, scroll });
       return;
     }
     const rect = node.getBoundingClientRect();

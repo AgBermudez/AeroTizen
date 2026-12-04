@@ -41,8 +41,8 @@ test(`${theme}: remote-only picker previews, cancels, applies and restores focus
   await expect(page.locator('[data-key="wallpaper-categories:animated"]')).toBeFocused();
   await page.keyboard.press("ArrowDown");
   const tiles = page.locator("#bg-still [data-wallpaper-swatch]:visible");
-  await expect(tiles.nth(4)).toBeFocused();
-  for (let column = 4; column > 0; column--) await page.keyboard.press("ArrowLeft");
+  await expect(tiles.nth(3)).toBeFocused();
+  for (let column = 3; column > 0; column--) await page.keyboard.press("ArrowLeft");
   await expect(page.locator('[data-key="bg:custom"]')).toBeFocused();
   await page.keyboard.press("Enter");
   const picker = page.getByRole("dialog", { name: "Custom colour" });

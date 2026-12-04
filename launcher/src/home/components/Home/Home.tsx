@@ -35,7 +35,9 @@ export const Home = ({ env, onBackdropVisibilityChange, onFocusPositionChange }:
   const scroll = useStoreSelector(env.state, (state) => state.scroll);
   const { apps, inputs, items, ready } = useStore(env.inventory);
   const definition = getHomeLayout(settings.homeLayout);
-  const { ProgrammeFeature, Sections, rootClass, showProgrammeDetails } = getHomeLayoutView(settings.homeLayout);
+  const { Backdrop, ProgrammeFeature, Sections, rootClass, showProgrammeDetails } = getHomeLayoutView(
+    settings.homeLayout,
+  );
   const onHome = page === "home";
   const scrollMode = onHome ? definition.scroll : "offset";
   const home = draft || (settings.homeInitialized ? settings.home : [env.runtime.config.FIREPLACE_ID]);
@@ -122,6 +124,7 @@ export const Home = ({ env, onBackdropVisibilityChange, onFocusPositionChange }:
       data-scroll-mode={scrollMode}
       data-expanded={settings.clockLayout === "custom" ? "true" : "false"}
     >
+      {Backdrop && onHome && <Backdrop env={env} onBackdropVisibilityChange={onBackdropVisibilityChange} />}
       {ProgrammeFeature && showContinueWatching && (
         <ProgrammeFeature env={env} items={items} onBackdropVisibilityChange={onBackdropVisibilityChange} />
       )}

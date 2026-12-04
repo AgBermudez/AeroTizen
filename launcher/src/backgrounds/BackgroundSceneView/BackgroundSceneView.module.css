@@ -13,6 +13,16 @@
     will-change: auto;
   }
 }
+.photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
 .drift0 {
   animation-name: drift0;
 }
