@@ -153,7 +153,7 @@ body[data-theme="lucid"] {
   --weather-icon-snow: #fff;
 
   /* Settings and menus: a dark glass sheet with white selected plates. */
-  --settings-surface: rgba(22, 24, 30, 0.97);
+  --settings-surface: #16181e;
   --settings-main-surface: rgba(255, 255, 255, 0.03);
   --settings-border: rgba(255, 255, 255, 0.16);
   --settings-radius: 36px;
@@ -213,7 +213,7 @@ body[data-theme="lucid"] {
   --reorder-surface: rgba(255, 255, 255, 0.95);
   --reorder-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
   --reorder-icon: #111;
-  --toast-surface: rgba(24, 26, 32, 0.92);
+  --toast-surface: #181a20;
   --toast-radius: 30px;
   --toast-shadow: inset 0 1px rgba(255, 255, 255, 0.22), 0 18px 40px rgba(0, 0, 0, 0.45);
   --fireplace-notice-surface: rgba(0, 0, 0, 0.55);
