@@ -32,6 +32,8 @@ export const mountHome = (
   const syncShell = () => {
     const values = settings.getSnapshot();
     document.body.setAttribute("data-theme", values.theme);
+    // The wallpaper lives outside Home; layouts with depth move it against the focus.
+    document.body.setAttribute("data-home-layout", values.homeLayout);
     document.documentElement.setAttribute("data-performance-mode", String(values.performanceMode));
   };
   syncShell();
@@ -68,6 +70,7 @@ export const mountHome = (
     inventory.dispose();
     unsubscribeShell();
     document.body.setAttribute("data-theme", initialTheme);
+    document.body.removeAttribute("data-home-layout");
     document.documentElement.removeAttribute("data-performance-mode");
   };
   try {

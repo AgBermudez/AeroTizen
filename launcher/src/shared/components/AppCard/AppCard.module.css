@@ -11,7 +11,7 @@
 
 .home {
   width: var(--app-card-size);
-  height: var(--app-card-size);
+  height: var(--app-card-height, var(--app-card-size));
   --selection-offset: var(--home-card-selection-offset, 12px);
 
   border-radius: var(--home-card-radius, 10px);
@@ -35,20 +35,24 @@
     box-shadow: var(--home-card-focus-shadow);
     z-index: 2;
 
-    /* Lucid tilts the card toward the remote key, overshoots a little and settles flat. */
-    [data-theme="lucid"] &[data-focus-direction] {
+    /* Lucid and the Shelf layout tilt the card toward the remote key, overshoot a little and settle flat. */
+    [data-theme="lucid"] &[data-focus-direction],
+    [data-layout="shelf"] &[data-focus-direction] {
       animation: tiltFromLeft var(--motion-duration-tilt) cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
 
-    [data-theme="lucid"] &[data-focus-direction="left"] {
+    [data-theme="lucid"] &[data-focus-direction="left"],
+    [data-layout="shelf"] &[data-focus-direction="left"] {
       animation-name: tiltFromRight;
     }
 
-    [data-theme="lucid"] &[data-focus-direction="up"] {
+    [data-theme="lucid"] &[data-focus-direction="up"],
+    [data-layout="shelf"] &[data-focus-direction="up"] {
       animation-name: tiltFromBelow;
     }
 
-    [data-theme="lucid"] &[data-focus-direction="down"] {
+    [data-theme="lucid"] &[data-focus-direction="down"],
+    [data-layout="shelf"] &[data-focus-direction="down"] {
       animation-name: tiltFromAbove;
     }
 

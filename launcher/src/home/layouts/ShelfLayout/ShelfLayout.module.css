@@ -1,0 +1,31 @@
+.home {
+  /* The first row sits below the full-screen shelf, like a dock. */
+  --shelf-first-row-top: 560px;
+  --shelf-card-ratio: 0.6;
+
+  [data-home-content] {
+    padding-top: var(--shelf-first-row-top);
+  }
+
+  [data-app-grid][data-page="home"] {
+    --app-column-gap: 40px;
+    --app-card-size: calc(
+      (var(--launcher-width) - 2 * var(--home-side-padding) - (var(--app-columns) - 1) * var(--app-column-gap)) /
+        var(--app-columns)
+    );
+    --app-card-height: calc(var(--app-card-size) * var(--shelf-card-ratio));
+    --home-card-radius: 22px;
+    --home-card-focus-transform: translate3d(0, -10px, 0) scale(1.1);
+    --home-card-focus-shadow: 0 28px 48px #0009;
+    --home-card-sheen: linear-gradient(180deg, #ffffff38 0, #ffffff0d 1.5px, #fff0 40%);
+
+    grid-row-gap: 56px;
+    margin: 0;
+  }
+}
+
+.section {
+  & + .section:not([hidden]) {
+    margin-top: 72px;
+  }
+}

@@ -15,6 +15,17 @@
     scale(var(--background-parallax-scale, 1));
   transition: transform var(--motion-duration-parallax) cubic-bezier(0.2, 0.8, 0.2, 1);
 
+  /* The Shelf layout gives every wallpaper depth, unless performance mode is on. */
+  [data-home-layout="shelf"] & {
+    --background-parallax-range: 30px;
+    --background-parallax-scale: 1.06;
+  }
+
+  [data-performance-mode="true"] [data-home-layout="shelf"] & {
+    --background-parallax-range: 0px;
+    --background-parallax-scale: 1;
+  }
+
   &[data-cinema-covered="true"] {
     --wallpaper-animation-play-state: paused;
   }
