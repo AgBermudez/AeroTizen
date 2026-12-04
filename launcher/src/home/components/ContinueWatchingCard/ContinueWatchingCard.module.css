@@ -26,7 +26,7 @@
   }
 
   &[data-focused="true"] {
-    transform: translate3d(0, -4px, 0) scale(1.035);
+    transform: var(--continue-card-focus-transform, translate3d(0, -4px, 0) scale(1.035));
     box-shadow: var(--continue-focus-shadow);
     z-index: 2;
 

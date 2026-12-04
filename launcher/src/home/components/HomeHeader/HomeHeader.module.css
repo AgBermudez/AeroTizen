@@ -91,6 +91,7 @@
   outline: none;
 
   &[data-focused="true"] {
+    color: var(--header-icon-focus-text, var(--header-icon-text, var(--fg)));
     background: transparent;
     box-shadow: none;
   }
@@ -135,6 +136,14 @@
   isolation: var(--header-tab-isolation);
 }
 
+/* The tab bar stays still, so a theme may blur what is behind it where the TV supports it. */
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .tabs {
+    -webkit-backdrop-filter: var(--header-tab-backdrop, none);
+    backdrop-filter: var(--header-tab-backdrop, none);
+  }
+}
+
 .tab {
   position: relative;
   z-index: 2;
@@ -168,8 +177,11 @@
     text-shadow: var(--header-tab-focus-shadow, none);
   }
 
-  [data-header-focus="tabs"][data-focused="true"] ~ &[data-focused="true"],
-  [data-header-focus="tabs"]:not([data-focused="true"]) ~ &[aria-pressed="true"] {
+  [data-header-focus="tabs"][data-focused="true"] ~ &[data-focused="true"] {
     color: var(--header-tab-plate-text, var(--fg));
+  }
+
+  [data-header-focus="tabs"]:not([data-focused="true"]) ~ &[aria-pressed="true"] {
+    color: var(--header-tab-plate-rest-text, var(--header-tab-plate-text, var(--fg)));
   }
 }

@@ -12,6 +12,8 @@
   --motion-duration-backdrop: 0.13s;
   --motion-duration-menu: 0.14s;
   --motion-duration-reorder: 1s;
+  --motion-duration-tilt: 0.42s;
+  --motion-duration-parallax: 0.85s;
   --motion-scroll-behavior: smooth;
 }
 
@@ -28,6 +30,8 @@
   --motion-duration-backdrop: 0s;
   --motion-duration-menu: 0s;
   --motion-duration-reorder: 0s;
+  --motion-duration-tilt: 0s;
+  --motion-duration-parallax: 0s;
   --motion-scroll-behavior: auto;
 }
 
@@ -45,6 +49,8 @@
     --motion-duration-backdrop: 0s;
     --motion-duration-menu: 0s;
     --motion-duration-reorder: 0s;
+    --motion-duration-tilt: 0s;
+    --motion-duration-parallax: 0s;
     --motion-scroll-behavior: auto;
   }
 }

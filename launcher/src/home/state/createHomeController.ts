@@ -4,7 +4,7 @@ import { createInputScope } from "../../shared/input/createInputScope";
 import { focusControl } from "../../shared/navigation/focusControl";
 import { createStore } from "../../shared/state/createStore";
 import { ADD_APPS_KEY } from "../homeControls";
-import type { HomeEnvironment, HomeMenuChoice, HomeState, Page } from "../types";
+import type { FocusDirection, HomeEnvironment, HomeMenuChoice, HomeState, Page } from "../types";
 
 import { revealHorizontalItem } from "./horizontalScroll";
 
@@ -24,6 +24,21 @@ const APP_MENU_CHOICES = {
 } as const;
 
 type Rows = readonly (readonly string[])[];
+type DirectionKeys = Readonly<Record<"LEFT" | "RIGHT" | "UP" | "DOWN", number>>;
+
+// Report the key's screen direction; RTL rows change the item order, not the motion.
+const getFocusDirection = (code: number, keys: DirectionKeys): FocusDirection | null => {
+  if (code === keys.LEFT) {
+    return "left";
+  }
+  if (code === keys.RIGHT) {
+    return "right";
+  }
+  if (code === keys.UP) {
+    return "up";
+  }
+  return code === keys.DOWN ? "down" : null;
+};
 
 const getSelectedKey = (rows: Rows, selected: string, started: boolean) => {
   const first = rows[1]?.[0];
@@ -136,6 +151,7 @@ export const createHomeController = (
     appOffset: 0,
     moving: null,
     draft: null,
+    focusDirection: null,
     menu: null,
   });
   let timer: number | undefined;
@@ -301,12 +317,12 @@ export const createHomeController = (
     });
     update({ appsEndOffset, scroll });
   };
-  const select = (selected: string, withinRow = false) => {
+  const select = (selected: string, withinRow = false, focusDirection: FocusDirection | null = null) => {
     navigated = true;
     if (state.getSnapshot().selected !== selected) {
       cancelPress();
     }
-    update({ selected });
+    update({ selected, focusDirection });
     focus(withinRow);
   };
   const endMove = () => {
@@ -473,7 +489,11 @@ export const createHomeController = (
             nodes,
             getViewport: (key) => getScroller(key)?.viewport || null,
           });
-      select(all[target][Math.max(0, Math.min(all[target].length - 1, column))], horizontal);
+      select(
+        all[target][Math.max(0, Math.min(all[target].length - 1, column))],
+        horizontal,
+        getFocusDirection(code, K),
+      );
     });
   const keyup = (code: number) => {
     if (code !== K.ENTER) {
