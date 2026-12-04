@@ -250,7 +250,7 @@ try {
     platform,
     { home, settings: settingsHost },
     {
-      home: (...args) => mountHome(...args, backgrounds.setCinemaBackdropVisible),
+      home: (...args) => mountHome(...args, backgrounds.setCinemaBackdropVisible, backgrounds.setFocusPosition),
       settings: mountSettings,
     },
     createLauncherUpdates(version.trim()),

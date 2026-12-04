@@ -7,6 +7,13 @@
   overflow: hidden;
   z-index: -1;
   pointer-events: none;
+  /* Themes that set a range move the oversized wallpaper against the focus. Others stay put. */
+  transform: translate(
+      calc(var(--focus-parallax-x, 0) * var(--background-parallax-range, 0px) * -1),
+      calc(var(--focus-parallax-y, 0) * var(--background-parallax-range, 0px) * -1)
+    )
+    scale(var(--background-parallax-scale, 1));
+  transition: transform var(--motion-duration-parallax) cubic-bezier(0.2, 0.8, 0.2, 1);
 
   &[data-cinema-covered="true"] {
     --wallpaper-animation-play-state: paused;

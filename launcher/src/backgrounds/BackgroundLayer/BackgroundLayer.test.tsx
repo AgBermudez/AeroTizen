@@ -1,7 +1,8 @@
 import { act, render } from "@testing-library/preact";
 import { afterEach, expect, test } from "vitest";
 
-import type { BackgroundScene } from "../../contracts/backgrounds";
+import type { BackgroundScene, FocusPosition } from "../../contracts/backgrounds";
+import { CENTRED_FOCUS } from "../../contracts/backgrounds";
 import { createStore } from "../../shared/state/createStore";
 import type { BackgroundState } from "../createBackgrounds";
 import { SCENES } from "../scenes";
@@ -14,6 +15,8 @@ afterEach(() => {
   document.documentElement.removeAttribute("data-light-background");
 });
 
+const centred = createStore<FocusPosition>(CENTRED_FOCUS);
+
 const stateFor = (scene: BackgroundScene, suspended = false): BackgroundState => ({
   current: scene,
   speed: 1,
@@ -25,7 +28,12 @@ test("floating Home text follows the visible wallpaper or Cinema backdrop", asyn
   const light: BackgroundScene = { id: "custom", category: "solid", base: "#ffffff" };
   const dark = SCENES.find(({ id }) => id === "black")!;
   const { rerender } = render(
-    <BackgroundLayer cinemaBackdrop={cinemaBackdrop} document={document} state={stateFor(light)} />,
+    <BackgroundLayer
+      cinemaBackdrop={cinemaBackdrop}
+      focusPosition={centred}
+      document={document}
+      state={stateFor(light)}
+    />,
   );
   expect(document.documentElement.getAttribute("data-light-background")).toBe("true");
   expect(document.body.style.background).toBe("transparent");
@@ -34,7 +42,14 @@ test("floating Home text follows the visible wallpaper or Cinema backdrop", asyn
   expect(document.documentElement.style.background).toBe("rgb(255, 255, 255)");
   await act(() => cinemaBackdrop.set(false));
   expect(document.documentElement.getAttribute("data-light-background")).toBe("true");
-  rerender(<BackgroundLayer cinemaBackdrop={cinemaBackdrop} document={document} state={stateFor(dark)} />);
+  rerender(
+    <BackgroundLayer
+      cinemaBackdrop={cinemaBackdrop}
+      focusPosition={centred}
+      document={document}
+      state={stateFor(dark)}
+    />,
+  );
   expect(document.documentElement.style.background).toBe("rgb(0, 0, 0)");
   expect(document.documentElement.getAttribute("data-light-background")).toBe("false");
 });
@@ -43,7 +58,12 @@ test("suspension removes the scene and preserves native transparency until the w
   const cinemaBackdrop = createStore(false);
   const scene: BackgroundScene = { id: "custom", category: "solid", base: "#ffffff" };
   const view = (suspended: boolean) => (
-    <BackgroundLayer cinemaBackdrop={cinemaBackdrop} document={document} state={stateFor(scene, suspended)}>
+    <BackgroundLayer
+      cinemaBackdrop={cinemaBackdrop}
+      focusPosition={centred}
+      document={document}
+      state={stateFor(scene, suspended)}
+    >
       <canvas />
     </BackgroundLayer>
   );
@@ -73,9 +93,41 @@ test("a suspended mount cannot overwrite an active native video background", () 
   document.documentElement.style.background = "transparent";
   const scene = SCENES.find(({ id }) => id === "pastel")!;
   const { container } = render(
-    <BackgroundLayer cinemaBackdrop={createStore(false)} document={document} state={stateFor(scene, true)} />,
+    <BackgroundLayer
+      cinemaBackdrop={createStore(false)}
+      focusPosition={centred}
+      document={document}
+      state={stateFor(scene, true)}
+    />,
   );
   expect(container.querySelector<HTMLElement>("[data-background-host]")!.hidden).toBe(true);
   expect(document.documentElement.style.background).toBe("transparent");
   expect(document.documentElement.getAttribute("data-light-background")).toBe("false");
+});
+
+test("focus moves write the parallax inputs on the layer without rendering the scene again", async () => {
+  const focusPosition = createStore<FocusPosition>(CENTRED_FOCUS);
+  let renders = 0;
+  const Scene = () => {
+    renders += 1;
+    return <canvas />;
+  };
+  const scene: BackgroundScene = { id: "custom", category: "solid", base: "#000000" };
+  const { container } = render(
+    <BackgroundLayer
+      cinemaBackdrop={createStore(false)}
+      focusPosition={focusPosition}
+      document={document}
+      state={stateFor(scene)}
+    >
+      <Scene />
+    </BackgroundLayer>,
+  );
+  const layer = container.querySelector<HTMLElement>("[data-background-host]")!;
+  expect(layer.style.getPropertyValue("--focus-parallax-x")).toBe("0");
+  const before = renders;
+  await act(() => focusPosition.set({ x: -0.5, y: 0.25 }));
+  expect(layer.style.getPropertyValue("--focus-parallax-x")).toBe("-0.5");
+  expect(layer.style.getPropertyValue("--focus-parallax-y")).toBe("0.25");
+  expect(renders).toBe(before);
 });
