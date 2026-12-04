@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: center;
   transform: translateZ(0);
-  transition: transform var(--motion-duration-focus) ease-out;
+  transition: transform var(--motion-duration-focus) var(--home-card-focus-easing, ease-out);
 }
 
 .home {
@@ -34,6 +34,23 @@
     transform: translateZ(0) var(--home-card-focus-transform, scale(1.035));
     box-shadow: var(--home-card-focus-shadow);
     z-index: 2;
+
+    /* Lucid tilts the card toward the remote key, overshoots a little and settles flat. */
+    [data-theme="lucid"] &[data-focus-direction] {
+      animation: tiltFromLeft var(--motion-duration-tilt) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    [data-theme="lucid"] &[data-focus-direction="left"] {
+      animation-name: tiltFromRight;
+    }
+
+    [data-theme="lucid"] &[data-focus-direction="up"] {
+      animation-name: tiltFromBelow;
+    }
+
+    [data-theme="lucid"] &[data-focus-direction="down"] {
+      animation-name: tiltFromAbove;
+    }
 
     [data-app-grid][data-scroll="false"][data-columns="5"] > &:nth-child(-n + 5):not([data-moving="true"]),
     [data-app-grid][data-scroll="false"][data-columns="6"] > &:nth-child(-n + 6):not([data-moving="true"]),
@@ -99,4 +116,61 @@
   justify-content: center;
   flex-direction: var(--settings-card-direction, row);
   padding: var(--settings-card-padding, 0px);
+}
+
+/* Each frame repeats the focus transform, so only the lift and the rotation change. */
+@keyframes tiltFromLeft {
+  0% {
+    transform: translateZ(0) perspective(1200px) translate3d(0, 0, 0) scale(1)
+      rotateY(var(--home-card-tilt-angle, 6deg)) rotateX(0deg);
+  }
+  60% {
+    transform: translateZ(0) perspective(1200px) var(--home-card-focus-transform)
+      rotateY(calc(var(--home-card-tilt-angle, 6deg) * -0.18)) rotateX(0deg);
+  }
+  100% {
+    transform: translateZ(0) perspective(1200px) var(--home-card-focus-transform) rotateY(0deg) rotateX(0deg);
+  }
+}
+
+@keyframes tiltFromRight {
+  0% {
+    transform: translateZ(0) perspective(1200px) translate3d(0, 0, 0) scale(1)
+      rotateY(calc(var(--home-card-tilt-angle, 6deg) * -1)) rotateX(0deg);
+  }
+  60% {
+    transform: translateZ(0) perspective(1200px) var(--home-card-focus-transform)
+      rotateY(calc(var(--home-card-tilt-angle, 6deg) * 0.18)) rotateX(0deg);
+  }
+  100% {
+    transform: translateZ(0) perspective(1200px) var(--home-card-focus-transform) rotateY(0deg) rotateX(0deg);
+  }
+}
+
+@keyframes tiltFromAbove {
+  0% {
+    transform: translateZ(0) perspective(1200px) translate3d(0, 0, 0) scale(1) rotateY(0deg)
+      rotateX(calc(var(--home-card-tilt-angle, 6deg) * -1));
+  }
+  60% {
+    transform: translateZ(0) perspective(1200px) var(--home-card-focus-transform) rotateY(0deg)
+      rotateX(calc(var(--home-card-tilt-angle, 6deg) * 0.18));
+  }
+  100% {
+    transform: translateZ(0) perspective(1200px) var(--home-card-focus-transform) rotateY(0deg) rotateX(0deg);
+  }
+}
+
+@keyframes tiltFromBelow {
+  0% {
+    transform: translateZ(0) perspective(1200px) translate3d(0, 0, 0) scale(1) rotateY(0deg)
+      rotateX(var(--home-card-tilt-angle, 6deg));
+  }
+  60% {
+    transform: translateZ(0) perspective(1200px) var(--home-card-focus-transform) rotateY(0deg)
+      rotateX(calc(var(--home-card-tilt-angle, 6deg) * -0.18));
+  }
+  100% {
+    transform: translateZ(0) perspective(1200px) var(--home-card-focus-transform) rotateY(0deg) rotateX(0deg);
+  }
 }
